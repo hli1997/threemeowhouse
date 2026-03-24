@@ -176,6 +176,66 @@ body { font-family: var(--font); background: var(--bg); color: var(--charcoal); 
 .pl-del:hover { background: var(--red-light); color: var(--red); }
 .empty-msg { font-size: 12px; color: var(--gray-300); text-align: center; padding: 14px; line-height: 1.6; }
 
+/* Custom furniture modal */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,.35);
+  z-index: 100; justify-content: center; align-items: center;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--surface); border-radius: 14px; padding: 24px;
+  width: 300px; max-width: 90vw; box-shadow: var(--shadow-l);
+}
+.modal h3 {
+  font-size: 15px; font-weight: 700; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.modal-field { margin-bottom: 12px; }
+.modal-field label {
+  display: block; font-size: 11px; font-weight: 600;
+  color: var(--gray-600); margin-bottom: 4px;
+}
+.modal-field input {
+  width: 100%; padding: 8px 10px; border: 1.5px solid var(--gray-200);
+  border-radius: 8px; font-family: var(--font); font-size: 13px;
+  outline: none; transition: border-color .15s;
+}
+.modal-field input:focus { border-color: var(--ikea-blue); }
+.modal-row { display: flex; gap: 10px; }
+.modal-row .modal-field { flex: 1; }
+.modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+.modal-actions button {
+  flex: 1; padding: 8px; border: none; border-radius: 8px;
+  font-family: var(--font); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .12s;
+}
+.btn-cancel { background: var(--gray-100); color: var(--gray-600); }
+.btn-cancel:hover { background: var(--gray-200); }
+.btn-confirm { background: var(--ikea-blue); color: #fff; }
+.btn-confirm:hover { background: #004a8a; }
+.fur-btn-add {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 9px 4px 7px; background: var(--white); border: 1.5px dashed var(--gray-200);
+  border-radius: 9px; cursor: pointer; transition: all .12s;
+  font-family: var(--font); color: var(--gray-400); gap: 2px;
+  box-shadow: none;
+}
+.fur-btn-add:hover { border-color: var(--ikea-blue); color: var(--ikea-blue); background: var(--ikea-blue-light); }
+.fur-btn-add .fi { font-size: 20px; line-height: 1; }
+.fur-btn-add .fn { font-size: 10px; font-weight: 500; }
+.fur-btn-custom {
+  position: relative;
+}
+.fur-btn-custom .fur-del {
+  display: none; position: absolute; top: -4px; right: -4px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--red); color: #fff; border: none;
+  font-size: 10px; line-height: 16px; text-align: center;
+  cursor: pointer; padding: 0;
+}
+.fur-btn-custom:hover .fur-del { display: block; }
+
 /* ── SVG tokens ── */
 .s-room { cursor: pointer; transition: filter .15s, stroke .15s; stroke-width: .5; }
 .s-room:hover { filter: brightness(1.03) saturate(1.15); }
@@ -424,21 +484,36 @@ body { font-family: var(--font); background: var(--bg); color: var(--charcoal); 
 
       <div class="sec-title" style="margin-top:18px">家具</div>
       <div class="fur-grid">
-        <button class="fur-btn" onclick="addFurniture('bed_1800','1.8m床','180×200',180,200)"><span class="fi">🛏</span><span class="fn">1.8m床</span><span class="fs">180×200</span></button>
         <button class="fur-btn" onclick="addFurniture('bed_1500','1.5m床','150×200',150,200)"><span class="fi">🛏</span><span class="fn">1.5m床</span><span class="fs">150×200</span></button>
-        <button class="fur-btn" onclick="addFurniture('bed_1200','1.2m床','120×200',120,200)"><span class="fi">🛏</span><span class="fn">1.2m床</span><span class="fs">120×200</span></button>
-        <button class="fur-btn" onclick="addFurniture('bed_900','0.9m床','90×200',90,200)"><span class="fi">🛏</span><span class="fn">0.9m床</span><span class="fs">90×200</span></button>
-        <button class="fur-btn" onclick="addFurniture('desk','书桌','120×60',120,60)"><span class="fi">🪑</span><span class="fn">书桌</span><span class="fs">120×60</span></button>
-        <button class="fur-btn" onclick="addFurniture('wardrobe','衣柜','180×60',180,60)"><span class="fi">🗄</span><span class="fn">衣柜</span><span class="fs">180×60</span></button>
-        <button class="fur-btn" onclick="addFurniture('sofa_3','三人沙发','210×90',210,90)"><span class="fi">🛋</span><span class="fn">三人沙发</span><span class="fs">210×90</span></button>
-        <button class="fur-btn" onclick="addFurniture('sofa_2','双人沙发','150×85',150,85)"><span class="fi">🛋</span><span class="fn">双人沙发</span><span class="fs">150×85</span></button>
-        <button class="fur-btn" onclick="addFurniture('dining','餐桌','120×80',120,80)"><span class="fi">🍽</span><span class="fn">餐桌</span><span class="fs">120×80</span></button>
-        <button class="fur-btn" onclick="addFurniture('tv','电视柜','150×40',150,40)"><span class="fi">📺</span><span class="fn">电视柜</span><span class="fs">150×40</span></button>
-        <button class="fur-btn" onclick="addFurniture('washer','洗衣机','60×60',60,60)"><span class="fi">🫧</span><span class="fn">洗衣机</span><span class="fs">60×60</span></button>
-        <button class="fur-btn" onclick="addFurniture('fridge','冰箱','60×65',60,65)"><span class="fi">🧊</span><span class="fn">冰箱</span><span class="fs">60×65</span></button>
         <button class="fur-btn" onclick="addFurniture('chest_l','斗柜大','82×50',82,50)"><span class="fi">🗄</span><span class="fn">斗柜大</span><span class="fs">82×50</span></button>
         <button class="fur-btn" onclick="addFurniture('chest_s','斗柜小','36×48',36,48)"><span class="fi">🗄</span><span class="fn">斗柜小</span><span class="fs">36×48</span></button>
       </div>
+      <div id="customFurGrid" class="fur-grid" style="margin-top:5px"></div>
+
+<!-- Custom furniture modal -->
+<div class="modal-overlay" id="customModal">
+  <div class="modal">
+    <h3>📐 自定义家具</h3>
+    <div class="modal-field">
+      <label>名称</label>
+      <input type="text" id="cfName" placeholder="如：茶几" maxlength="10">
+    </div>
+    <div class="modal-row">
+      <div class="modal-field">
+        <label>宽 (cm)</label>
+        <input type="number" id="cfW" placeholder="120" min="10" max="500">
+      </div>
+      <div class="modal-field">
+        <label>深 (cm)</label>
+        <input type="number" id="cfH" placeholder="60" min="10" max="500">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeCustomModal()">取消</button>
+      <button class="btn-confirm" onclick="confirmCustom()">添加</button>
+    </div>
+  </div>
+</div>
 
       <div class="sec-title" style="margin-top:18px">已放置</div>
       <div id="placedList"><div class="empty-msg">选择房间后点击家具放入<br>拖拽移动 · 双击旋转</div></div>
@@ -481,9 +556,7 @@ function selectRoom(k) {
 }
 
 const furCol = {
-  bed_1800:'#b89870', bed_1500:'#b89870', bed_1200:'#c4a880', bed_900:'#c4a880',
-  desk:'#a09070', wardrobe:'#8a7a60', chest_l:'#a08860', chest_s:'#a08860', sofa_3:'#7898a8', sofa_2:'#7898a8',
-  dining:'#a89870', tv:'#6a7a88', washer:'#889098', fridge:'#8898a8'
+  bed_1500:'#b89870', chest_l:'#a08860', chest_s:'#a08860'
 };
 
 function addFurniture(type, name, sizeLabel, cmW, cmH) {
@@ -619,6 +692,52 @@ canvasWrap.addEventListener('touchmove', e => {
 canvasWrap.addEventListener('touchend', () => { touchPan = null; pinch = null; });
 
 document.querySelectorAll('.s-room').forEach(el => el.addEventListener('click', () => selectRoom(el.dataset.room)));
+
+/* ── Custom furniture ── */
+let customFurniture = [];
+function loadCustomFurniture() {
+  try {
+    const d = localStorage.getItem('fp_custom_fur');
+    if (d) customFurniture = JSON.parse(d);
+  } catch(e) {}
+}
+function saveCustomFurniture() {
+  try { localStorage.setItem('fp_custom_fur', JSON.stringify(customFurniture)); } catch(e) {}
+}
+function renderCustomGrid() {
+  const grid = document.getElementById('customFurGrid');
+  grid.innerHTML = customFurniture.map((c, i) =>
+    `<button class="fur-btn fur-btn-custom" onclick="addFurniture('custom_${i}','${c.name}','${c.w}×${c.h}',${c.w},${c.h})"><span class="fi">📦</span><span class="fn">${c.name}</span><span class="fs">${c.w}×${c.h}</span><button class="fur-del" onclick="event.stopPropagation();removeCustom(${i})">×</button></button>`
+  ).join('') + '<button class="fur-btn-add" onclick="openCustomModal()"><span class="fi">+</span><span class="fn">自定义</span></button>';
+}
+function openCustomModal() {
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfW').value = '';
+  document.getElementById('cfH').value = '';
+  document.getElementById('customModal').classList.add('show');
+  document.getElementById('cfName').focus();
+}
+function closeCustomModal() { document.getElementById('customModal').classList.remove('show'); }
+function confirmCustom() {
+  const name = document.getElementById('cfName').value.trim();
+  const w = parseInt(document.getElementById('cfW').value);
+  const h = parseInt(document.getElementById('cfH').value);
+  if (!name) { document.getElementById('cfName').focus(); return; }
+  if (!w || w < 10 || w > 500) { document.getElementById('cfW').focus(); return; }
+  if (!h || h < 10 || h > 500) { document.getElementById('cfH').focus(); return; }
+  customFurniture.push({ name, w, h });
+  saveCustomFurniture(); renderCustomGrid(); closeCustomModal();
+}
+function removeCustom(i) {
+  customFurniture.splice(i, 1);
+  saveCustomFurniture(); renderCustomGrid();
+}
+document.getElementById('customModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeCustomModal();
+});
+document.getElementById('cfH').addEventListener('keydown', e => { if (e.key === 'Enter') confirmCustom(); });
+
+loadCustomFurniture(); renderCustomGrid();
 loadPlaced(); render(); updateList();
 selectRoom('bedrooma');
 </script>
